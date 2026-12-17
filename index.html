@@ -212,6 +212,13 @@ p { margin: 0; }
 .hr { height: 1px; background: var(--line); margin: 11px 0; }
 
 .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+a.chip, a.lnk { text-decoration: none; }
+.urlbox {
+  user-select: text; -webkit-user-select: text;
+  background: var(--tint); border: 1px dashed var(--line-2); border-radius: 9px;
+  padding: 9px 10px; margin-top: 8px;
+  font-family: var(--num); font-size: 11px; line-height: 1.5; word-break: break-all;
+}
 .chip {
   border: 1px solid var(--line-2); background: var(--paper); color: var(--ink-2);
   border-radius: 999px; padding: 6px 11px; font-size: 12.5px; line-height: 1.2;
@@ -613,6 +620,10 @@ footer.foot a { color: #CDE0E6; }
             <button class="chip" type="button" data-pb="ferry">⛴ 결항</button>
           </div>
           <div id="pbOut" style="margin-top:9px"></div>
+          <p class="note" style="margin-top:7px">입산통제·결항은 실시간 확인이 필요합니다 —
+            <a class="lnk" href="https://reserve.jeju.go.kr/" target="_blank" rel="noopener">한라산 탐방 예약</a>
+            <a class="lnk" href="https://www.haewoon.co.kr/" target="_blank" rel="noopener">여객선 운항</a>
+          </p>
         </div>
         <div class="card">
           <h3>🌅 오늘 해 <span class="hint">천문 계산</span></h3>
@@ -663,7 +674,7 @@ footer.foot a { color: #CDE0E6; }
           <!-- 우도 -->
           <ellipse cx="85.6" cy="9.4" rx="2.3" ry="1.7" fill="url(#landG)" stroke="#9FBF9A" stroke-width="0.45"/>
           <!-- 마라도 -->
-          <circle cx="18.9" cy="50.8" r="0.9" fill="#CBDCC6" stroke="#9FBF9A" stroke-width="0.4"/>
+          <circle cx="14.5" cy="50.2" r="0.9" fill="#CBDCC6" stroke="#9FBF9A" stroke-width="0.4"/>
           <!-- 공항 -->
           <g transform="translate(33.6,23.4)">
             <circle r="2.2" fill="#0B4F6C" opacity="0.94"/>
@@ -671,7 +682,6 @@ footer.foot a { color: #CDE0E6; }
           </g>
           <text x="31.0" y="24.2" font-size="2.2" text-anchor="end" fill="#0B4F6C" opacity="0.9">제주공항</text>
           <text x="85.6" y="6.3" font-size="2.2" text-anchor="middle" fill="#3F6B52">우도</text>
-          <text x="18.9" y="48.4" font-size="2.1" text-anchor="middle" fill="#3F6B52">마라도</text>
           <text x="43.5" y="30.4" font-size="2.1" text-anchor="middle" fill="#4E6E58">한라산 1,947m</text>
         </svg>
         <div id="pins"></div>
@@ -691,8 +701,41 @@ footer.foot a { color: #CDE0E6; }
   <section class="sec" id="travel">
     <h2 class="sec-h"><span class="k">✈️</span> 항공권 · 렌터카<span class="sub">실시간 조회 + 첫 일정 계산</span></h2>
     <div class="split">
-      <div class="card" id="flightBox"></div>
-      <div class="card" id="rentalBox"></div>
+      <div class="card" id="flightBox">
+        <h3>✈️ 실시간 항공권 <span class="hint">한국공항공사 동계 스케줄 기준</span></h3>
+        <div id="flightNear" class="note" style="margin-bottom:6px"></div>
+        <div class="route"><span class="fr">김포</span><span><span class="mi">75~85분</span> <span class="fl">1일 99편 · 대한항공·아시아나·제주항공</span></span><span class="go"><a class="lnk gold" href="https://search.naver.com/search.naver?query=%EA%B9%80%ED%8F%AC%20%EC%A0%9C%EC%A3%BC%20%ED%95%AD%EA%B3%B5%EA%B6%8C" target="_blank" rel="noopener">네이버</a><a class="lnk" href="https://www.skyscanner.co.kr/transport/flights/gmp/cju/" target="_blank" rel="noopener">스카이</a></span></div>
+<div class="route"><span class="fr">김해</span><span><span class="mi">60~80분</span> <span class="fl">1일 28편 · 대한항공·에어부산·제주항공</span></span><span class="go"><a class="lnk gold" href="https://search.naver.com/search.naver?query=%EA%B9%80%ED%95%B4%20%EC%A0%9C%EC%A3%BC%20%ED%95%AD%EA%B3%B5%EA%B6%8C" target="_blank" rel="noopener">네이버</a><a class="lnk" href="https://www.skyscanner.co.kr/transport/flights/pus/cju/" target="_blank" rel="noopener">스카이</a></span></div>
+<div class="route"><span class="fr">청주</span><span><span class="mi">70~80분</span> <span class="fl">1일 27편 · 대한항공·제주항공·진에어</span></span><span class="go"><a class="lnk gold" href="https://search.naver.com/search.naver?query=%EC%B2%AD%EC%A3%BC%20%EC%A0%9C%EC%A3%BC%20%ED%95%AD%EA%B3%B5%EA%B6%8C" target="_blank" rel="noopener">네이버</a><a class="lnk" href="https://www.skyscanner.co.kr/transport/flights/cjj/cju/" target="_blank" rel="noopener">스카이</a></span></div>
+<div class="route"><span class="fr">대구</span><span><span class="mi">65~70분</span> <span class="fl">1일 16편 · 대한항공·제주항공·티웨이</span></span><span class="go"><a class="lnk gold" href="https://search.naver.com/search.naver?query=%EB%8C%80%EA%B5%AC%20%EC%A0%9C%EC%A3%BC%20%ED%95%AD%EA%B3%B5%EA%B6%8C" target="_blank" rel="noopener">네이버</a><a class="lnk" href="https://www.skyscanner.co.kr/transport/flights/tae/cju/" target="_blank" rel="noopener">스카이</a></span></div>
+<div class="route"><span class="fr">광주</span><span><span class="mi">55~60분</span> <span class="fl">1일 16편 · 대한항공·아시아나·제주항공</span></span><span class="go"><a class="lnk gold" href="https://search.naver.com/search.naver?query=%EA%B4%91%EC%A3%BC%20%EC%A0%9C%EC%A3%BC%20%ED%95%AD%EA%B3%B5%EA%B6%8C" target="_blank" rel="noopener">네이버</a><a class="lnk" href="https://www.skyscanner.co.kr/transport/flights/kwj/cju/" target="_blank" rel="noopener">스카이</a></span></div>
+<div class="route"><span class="fr">여수</span><span><span class="mi">55~55분</span> <span class="fl">1일 4편 · 진에어</span></span><span class="go"><a class="lnk gold" href="https://search.naver.com/search.naver?query=%EC%97%AC%EC%88%98%20%EC%A0%9C%EC%A3%BC%20%ED%95%AD%EA%B3%B5%EA%B6%8C" target="_blank" rel="noopener">네이버</a><a class="lnk" href="https://www.skyscanner.co.kr/transport/flights/rsu/cju/" target="_blank" rel="noopener">스카이</a></span></div>
+<div class="route"><span class="fr">울산</span><span><span class="mi">65~70분</span> <span class="fl">1일 3편 · 진에어</span></span><span class="go"><a class="lnk gold" href="https://search.naver.com/search.naver?query=%EC%9A%B8%EC%82%B0%20%EC%A0%9C%EC%A3%BC%20%ED%95%AD%EA%B3%B5%EA%B6%8C" target="_blank" rel="noopener">네이버</a><a class="lnk" href="https://www.skyscanner.co.kr/transport/flights/usn/cju/" target="_blank" rel="noopener">스카이</a></span></div>
+<div class="route"><span class="fr">군산</span><span><span class="mi">60~60분</span> <span class="fl">1일 2편</span></span><span class="go"><a class="lnk gold" href="https://search.naver.com/search.naver?query=%EA%B5%B0%EC%82%B0%20%EC%A0%9C%EC%A3%BC%20%ED%95%AD%EA%B3%B5%EA%B6%8C" target="_blank" rel="noopener">네이버</a><a class="lnk" href="https://www.skyscanner.co.kr/transport/flights/kuv/cju/" target="_blank" rel="noopener">스카이</a></span></div>
+<div class="route"><span class="fr">포항경주</span><span><span class="mi">65~65분</span> <span class="fl">1일 2편</span></span><span class="go"><a class="lnk gold" href="https://search.naver.com/search.naver?query=%ED%8F%AC%ED%95%AD%EA%B2%BD%EC%A3%BC%20%EC%A0%9C%EC%A3%BC%20%ED%95%AD%EA%B3%B5%EA%B6%8C" target="_blank" rel="noopener">네이버</a><a class="lnk" href="https://www.skyscanner.co.kr/transport/flights/kpo/cju/" target="_blank" rel="noopener">스카이</a></span></div>
+<div class="route"><span class="fr">원주</span><span><span class="mi">75~75분</span> <span class="fl">1일 2편</span></span><span class="go"><a class="lnk gold" href="https://search.naver.com/search.naver?query=%EC%9B%90%EC%A3%BC%20%EC%A0%9C%EC%A3%BC%20%ED%95%AD%EA%B3%B5%EA%B6%8C" target="_blank" rel="noopener">네이버</a><a class="lnk" href="https://www.skyscanner.co.kr/transport/flights/wju/cju/" target="_blank" rel="noopener">스카이</a></span></div>
+        <div class="chips" style="margin-top:8px">
+          <a class="chip" href="https://flight.naver.com/" target="_blank" rel="noopener">✈️ 네이버 항공권</a>
+          <a class="chip" href="https://www.skyscanner.co.kr/" target="_blank" rel="noopener">✈️ 스카이스캐너</a>
+        </div>
+        <p class="note" style="margin-top:7px">요금·잔여석은 저장하지 않습니다 — 버튼으로 실시간 조회하세요. 비행시간은 구간 스케줄의 출발·도착 시각 차이 기준입니다.</p>
+      </div>
+      <div class="card" id="rentalBox">
+        <h3>🚗 제주공항 렌터카 <span class="hint">지도 조회 영업시간</span></h3>
+        <div class="route"><span class="fr" style="width:auto;flex:0 0 92px;font-size:12px;font-family:var(--read)">롯데렌터카</span><span><span class="fl">매일 06:00~23:00</span><br><span class="fl">★ 4.3<span data-eta-fill="jeju-lotte-rental"></span></span></span><span class="go"><button class="lnk" data-map="jeju-lotte-rental" type="button">지도</button></span></div>
+<div class="route"><span class="fr" style="width:auto;flex:0 0 92px;font-size:12px;font-family:var(--read)">SK렌터카</span><span><span class="fl">매일 06:00~23:00</span><br><span class="fl">★ 4.3<span data-eta-fill="jeju-sk-rental"></span></span></span><span class="go"><button class="lnk" data-map="jeju-sk-rental" type="button">지도</button></span></div>
+<div class="route"><span class="fr" style="width:auto;flex:0 0 92px;font-size:12px;font-family:var(--read)">차세대렌트카</span><span><span class="fl">지도 영업시간 미등록</span><br><span class="fl">★ 4.4<span data-eta-fill="jeju-rental-house"></span></span></span><span class="go"><button class="lnk" data-map="jeju-rental-house" type="button">지도</button></span></div>
+<div class="route"><span class="fr" style="width:auto;flex:0 0 92px;font-size:12px;font-family:var(--read)">제주공항렌트카</span><span><span class="fl">매일 07:20~22:00</span><br><span class="fl">★ 4.1<span data-eta-fill="jeju-rental-house-2"></span></span></span><span class="go"><button class="lnk" data-map="jeju-rental-house-2" type="button">지도</button></span></div>
+<div class="route"><span class="fr" style="width:auto;flex:0 0 92px;font-size:12px;font-family:var(--read)">제주 쏘카터미널</span><span><span class="fl">매일 24시간</span><br><span class="fl">★ 4.4<span data-eta-fill="jeju-socar"></span></span></span><span class="go"><button class="lnk" data-map="jeju-socar" type="button">지도</button></span></div>
+        <div class="hr"></div>
+        <div class="note" style="margin-bottom:6px">가격 비교·예약</div>
+        <div class="chips">
+          <a class="chip" href="https://www.jejupass.com/" target="_blank" rel="noopener">🚙 제주패스</a>
+          <a class="chip" href="https://search.naver.com/search.naver?query=%EC%A0%9C%EC%A3%BC%20%EB%A0%8C%ED%84%B0%EC%B9%B4" target="_blank" rel="noopener">🔎 네이버 렌터카</a>
+          <a class="chip" href="https://www.skyscanner.co.kr/carhire" target="_blank" rel="noopener">🌏 스카이스캐너 렌터카</a>
+        </div>
+        <p class="note" style="margin-top:7px">공항 도착 후 렌터카 인수(셔틀·서류·차량 확인)는 보통 <b>35분</b> 걸립니다. 아래 계산기에 반영했습니다.</p>
+      </div>
     </div>
     <div class="card" id="firstBox">
       <h3>⏱ 공항 도착 → 첫 일정 <span class="hint">렌터카 인수 35분 반영</span></h3>
@@ -728,6 +771,7 @@ footer.foot a { color: #CDE0E6; }
     <p><b>제주도착 2.0</b> — 제주 9개 권역 여행 플랫폼. 명소·맛집·숙소·주차·시장·주유 데이터는 Google Maps 조회값(2026-12-17 21:22)이고,
     비행시간은 한국공항공사 동계 스케줄 기준입니다. 이동시간은 도로 우회를 반영한 <b>추정치</b>이며, 영업시간·입산·결항은 방문 전에 다시 확인하세요.</p>
     <p style="margin-top:8px">실사진 71장 · 캐릭터 9종 · <span id="footLoc">제주공항 기준</span></p>
+    <p style="margin-top:8px"><a href="prompt:제주도착 앱에서 고치고 싶은 점 알려줘 — ">✍️ 이 앱에 바라는 점 보내기</a></p>
   </footer>
 </div>
 
@@ -786,17 +830,25 @@ var D = {"schema":"jeju-1.0","generatedAt":"2026-12-17 21:22","airport":{"n":"�
       ok = document.execCommand('copy');
       document.body.removeChild(ta);
     } catch (e) { ok = false; }
-    if (!ok && navigator.clipboard) { try { navigator.clipboard.writeText(txt); ok = true; } catch (e2) {} }
     return ok;
   }
 
-  /* 앱 안에서는 window.open 이 막힌다 → 실패하면 문구를 복사해 준다 */
+  /* 앱 안에서는 window.open 이 막힌다 → 주소를 길게 눌러 복사할 수 있게 보여 준다 */
   function openURL(url, label) {
     var w = null;
     try { w = window.open(url, '_blank'); if (w) { try { w.opener = null; } catch (e) {} } } catch (err) { w = null; }
     if (!w) {
-      copyText(url.indexOf('http') === 0 ? url : label);
-      toast('앱 안에서는 새 창이 안 열려요 — 웹에서는 바로 열립니다. 주소를 복사했어요: ' + (label || url).slice(0, 42), 3600);
+      copyText(url);
+      sheet('🔗 새 창이 안 열렸어요',
+        '<p class="note">앱 안에서는 바깥 창이 열리지 않아요. 웹(PWA)에서는 바로 열립니다. ' +
+        '아래 주소를 <b>길게 눌러 복사</b>한 뒤 브라우저에 붙여넣어 주세요.</p>' +
+        '<p class="urlbox">' + esc(url) + '</p>' +
+        (label ? '<p class="tiny">' + esc(label) + '</p>' : '') +
+        '<div style="margin-top:10px"><button class="btn sm ghost" type="button" id="copyTry">복사해 보기</button></div>');
+      var cb = document.getElementById('copyTry');
+      if (cb) cb.addEventListener('click', function () {
+        toast(copyText(url) ? '복사했어요 — 브라우저에 붙여넣어 주세요' : '주소를 길게 눌러 직접 복사해 주세요', 3000);
+      });
     }
   }
 
@@ -1088,7 +1140,7 @@ var D = {"schema":"jeju-1.0","generatedAt":"2026-12-17 21:22","airport":{"n":"�
       '<div class="row"><span class="k2">우도·마라도</span><span class="v2">성산항·운진항에서 여객선 — 결항 여부를 아침에 확인</span></div>' +
       '<div class="row"><span class="k2">확인</span><span class="v2">노선·시간표는 지도 앱 대중교통으로 그때그때 확인하세요</span></div>' +
       '<div class="acts" style="margin-top:10px">' +
-      '<button class="lnk" data-open="navercar" type="button">🔎 버스 노선 검색</button></div>' +
+      '<a class="lnk" href="https://search.naver.com/search.naver?query=' + encodeURIComponent('제주 버스 노선') + '" target="_blank" rel="noopener">🔎 버스 노선 검색</a></div>' +
       '<p class="tiny" style="margin-top:9px">앱에는 버스 도착 정보가 없습니다 — 실시간 도착은 카카오·네이버 지도에서 확인하세요.</p>');
   }
 
@@ -1276,11 +1328,11 @@ var D = {"schema":"jeju-1.0","generatedAt":"2026-12-17 21:22","airport":{"n":"�
       acts.push('<button class="lnk" data-price="yanolja" data-id="' + it.i + '">🛏 야놀자</button>');
       acts.push('<button class="lnk" data-price="booking" data-id="' + it.i + '">🏨 부킹닷컴</button>');
     }
-    acts.push('<button class="lnk" data-sns="yt" data-q="' + esc(q) + '">▶️ 유튜브</button>');
-    acts.push('<button class="lnk" data-sns="ig" data-q="' + esc(q) + '">📸 인스타</button>');
-    acts.push('<button class="lnk" data-map="' + it.i + '">🗺 지도</button>');
-    acts.push('<button class="lnk" data-detail="' + it.i + '">상세</button>');
-    if (it.g === 'spots') acts.push('<button class="lnk" data-th="' + it.i + '">🍊 미션</button>');
+    acts.push('<button class="lnk" data-sns="yt" data-q="' + esc(q) + '" title="유튜브에서 ‘' + esc(q) + '’ 검색">▶️ 유튜브</button>');
+    acts.push('<button class="lnk" data-sns="ig" data-q="' + esc(q) + '" title="인스타그램 검색">📸</button>');
+    acts.push('<button class="lnk" data-map="' + it.i + '" title="지도에서 보기">🗺</button>');
+    acts.push('<button class="lnk" data-detail="' + it.i + '" title="상세 정보">ℹ️</button>');
+    if (it.g === 'spots') acts.push('<button class="lnk" data-th="' + it.i + '" title="보물찾기 미션">🍊</button>');
 
     var park = it.g === 'parking' ? null : nearestParking(it);
     var parkTxt = '';
@@ -1709,8 +1761,8 @@ var D = {"schema":"jeju-1.0","generatedAt":"2026-12-17 21:22","airport":{"n":"�
           '<div class="mt">' + esc(REG[it.rk].name) + ' · ' + etaBadge(it) + ' · ' + esc(it.h || '시간 미등록') + '</div></div></div>';
       }).join('') +
       '<div class="note" style="margin-top:7px">입산통제·결항은 실시간 확인이 필요합니다 — ' +
-      '<button class="lnk" data-open="hallasan" type="button">한라산 탐방 예약</button> ' +
-      '<button class="lnk" data-open="ferry" type="button">여객선 운항</button></div>';
+      '<a class="lnk" href="https://reserve.jeju.go.kr/" target="_blank" rel="noopener">한라산 탐방 예약</a> ' +
+      '<a class="lnk" href="https://www.haewoon.co.kr/" target="_blank" rel="noopener">여객선 운항</a></div>';
   }
 
   /* ── 일출·일몰 ─────────────────────────────────────────── */
@@ -1809,42 +1861,16 @@ var D = {"schema":"jeju-1.0","generatedAt":"2026-12-17 21:22","airport":{"n":"�
 
   /* ── 항공·렌터카 ───────────────────────────────────────── */
   function renderFlights() {
-    var box = $('#flightBox');
-    if (!box) return;
+    var near = $('#flightNear');
+    if (!near) return;
     var na = S.loc && !S.loc.on ? nearestAirport(S.loc.la, S.loc.lo) : null;
-    box.innerHTML = '<h3>✈️ 실시간 항공권 <span class="hint">한국공항공사 동계 스케줄 기준 평균</span></h3>' +
-      (na ? '<div class="note" style="margin-bottom:6px">내 위치에서 가장 가까운 출발지는 <b>' + esc(na[1].from) + '</b>(' + Math.round(na[0]) + 'km)입니다.</div>' : '') +
-      D.routes.map(function (r) {
-        var hot = na && na[1].fromCode === r.fromCode;
-        return '<div class="route"' + (hot ? ' style="background:var(--tint-2);border-radius:8px;padding-left:6px;padding-right:6px"' : '') + '>' +
-          '<span class="fr">' + esc(r.from) + '</span>' +
-          '<span><span class="mi">' + r.minutes[0] + '~' + r.minutes[1] + '분</span> <span class="fl">1일 ' + r.dailyFlights + '편' +
-          (r.airlines.length ? ' · ' + esc(r.airlines.slice(0, 3).join('·')) : '') + '</span></span>' +
-          '<span class="go">' +
-          '<button class="lnk gold" data-open="naverq" data-q="' + esc(r.from + ' 제주 항공권') + '" data-from="' + esc(r.from) + '" type="button">네이버</button>' +
-          '<button class="lnk" data-open="sky" data-code="' + r.fromCode + '" data-from="' + esc(r.from) + '" type="button">스카이</button>' +
-          '</span></div>';
-      }).join('') +
-      '<div class="chips" style="margin-top:8px">' +
-      '<button class="chip" data-open="naverflights" type="button">✈️ 네이버 항공권</button>' +
-      '<button class="chip" data-open="skyscanner" type="button">✈️ 스카이스캐너</button>' +
-      '</div>' +
-      '<p class="note" style="margin-top:7px">요금·잔여석은 저장하지 않습니다 — 버튼으로 실시간 조회하세요. 비행시간은 구간 스케줄의 출발·도착 시각 차이 기준입니다.</p>';
-
-    var rb = $('#rentalBox');
-    var rentals = D.items.filter(function (it) { return it.g === 'rental'; });
-    rb.innerHTML = '<h3>🚗 제주공항 렌터카 <span class="hint">지도 조회 영업시간</span></h3>' +
-      rentals.map(function (it) {
-        return '<div class="route"><span class="fr" style="width:auto;flex:0 0 96px;font-size:12px;font-family:var(--read)">' + esc(it.n.replace(/ 제주.*$/, '')) + '</span>' +
-          '<span><span class="fl">' + esc(it.h || '시간 미등록') + '</span><br><span class="fl">★ ' + (it.rt || '-') + ' · ' + etaBadge(it) + '</span></span>' +
-          '<span class="go"><button class="lnk" data-map="' + it.i + '" type="button">지도</button></span></div>';
-      }).join('') +
-      '<div class="hr"></div><div class="note" style="margin-bottom:6px">가격 비교·예약</div>' +
-      '<div class="chips">' +
-      '<button class="chip" data-open="jejupass" type="button">🚙 제주패스</button>' +
-      '<button class="chip" data-open="navercar" type="button">🔎 네이버 렌터카</button>' +
-      '<button class="chip" data-open="carhire" type="button">🌏 스카이스캐너 렌터카</button>' +
-      '</div><p class="note" style="margin-top:7px">공항 도착 후 렌터카 인수(셔틀·서류·차량 확인)는 보통 <b>35분</b> 걸립니다. 아래 계산기에 반영했습니다.</p>';
+    near.innerHTML = na
+      ? '내 위치에서 가장 가까운 출발지는 <b>' + esc(na[1].from) + '</b>(' + Math.round(na[0]) + 'km)입니다.'
+      : '출발지를 누르면 그 노선의 실시간 항공권을 조회합니다.';
+    $$('[data-eta-fill]').forEach(function (el) {
+      var it = ITEMS[el.getAttribute('data-eta-fill')];
+      if (it) el.textContent = ' · ' + etaBadge(it);
+    });
   }
 
   function paintFirst() {
@@ -2008,74 +2034,108 @@ var D = {"schema":"jeju-1.0","generatedAt":"2026-12-17 21:22","airport":{"n":"�
     var r = REG[it.rk];
     var accent = r.accent || '#F29F05';
     c.clearRect(0, 0, W, H);
-    // 바탕: 한지 + 권역색
     c.fillStyle = '#FAF6EE'; c.fillRect(0, 0, W, H);
-    var g = c.createLinearGradient(0, 0, W, H);
-    g.addColorStop(0, accent); g.addColorStop(0.55, '#0B4F6C'); g.addColorStop(1, '#123039');
-    roundRect(c, 40, 40, W - 80, 640, 34); c.fillStyle = g; c.fill();
-    // 사진
-    var drawRest = function () {
-      c.save();
-      roundRect(c, 76, 92, W - 152, 520, 22); c.clip();
-      c.fillStyle = '#0B4F6C'; c.fillRect(76, 92, W - 152, 520);
-      var img = new Image();
-      img.onload = function () {
-        var iw = img.naturalWidth, ih = img.naturalHeight;
-        var sc = Math.max((W - 152) / iw, 520 / ih);
-        var dw = iw * sc, dh = ih * sc;
-        c.drawImage(img, 76 + (W - 152 - dw) / 2, 92 + (520 - dh) / 2, dw, dh);
-        c.restore();
-        afterPhoto();
-      };
-      img.onerror = function () { c.restore(); afterPhoto(); };
-      img.src = it.ph || it.th || '';
-    };
+
+    var d0 = new Date();
+    var dateTxt = d0.getFullYear() + '. ' + pad2(d0.getMonth() + 1) + '. ' + pad2(d0.getDate());
+
     function afterPhoto() {
-      // 캐릭터
+      // 권역 띠 + 캐릭터
+      c.fillStyle = accent;
+      roundRect(c, 60, 636, W - 120, 92, 18); c.fill();
+      c.fillStyle = '#1B2023';
+      c.font = '400 40px Jua, Pretendard, sans-serif';
+      var bw = c.measureText(r.brand || '').width;
+      c.fillText(r.brand || '', 88, 698);
+      c.font = '400 26px Pretendard, sans-serif';
+      c.fillStyle = 'rgba(27,32,35,.75)';
+      c.fillText(r.name || '', 88 + bw + 22, 695);
+
       var ch = new Image();
       ch.onload = function () {
         c.save();
-        c.beginPath(); c.arc(150, 680, 96, 0, Math.PI * 2); c.closePath();
-        c.fillStyle = '#FFF6E4'; c.fill();
-        c.clip();
-        c.drawImage(ch, 54, 584, 192, 192);
+        c.beginPath(); c.arc(150, 830, 84, 0, Math.PI * 2); c.closePath();
+        c.fillStyle = '#FFF6E4'; c.fill(); c.clip();
+        c.drawImage(ch, 66, 746, 168, 168);
         c.restore();
-        c.beginPath(); c.arc(150, 680, 96, 0, Math.PI * 2); c.lineWidth = 7; c.strokeStyle = '#FFD98A'; c.stroke();
+        c.beginPath(); c.arc(150, 830, 84, 0, Math.PI * 2);
+        c.lineWidth = 6; c.strokeStyle = accent; c.stroke();
         text();
       };
       ch.onerror = text;
       ch.src = r.char || '';
     }
+
     function text() {
-      c.fillStyle = '#1B2023';
-      c.font = '600 30px Pretendard, sans-serif';
-      c.fillText('JEJU · ' + (r.name || ''), 72, 760);
-      c.font = '400 70px Jua, Pretendard, sans-serif';
-      var name = it.n;
-      if (c.measureText(name).width > W - 150) c.font = '400 54px Jua, Pretendard, sans-serif';
-      c.fillText(name, 72, 840);
-      c.font = '400 30px Pretendard, sans-serif';
-      c.fillStyle = '#4C565C';
-      var d = new Date();
-      c.fillText(d.getFullYear() + '. ' + pad2(d.getMonth() + 1) + '. ' + pad2(d.getDate()) + '  ·  ' + (r.brand || ''), 72, 890);
-      // 좌표·평점
+      var x = 264;
       c.fillStyle = '#7C878D';
-      c.font = '400 24px JetBrains Mono, ui-monospace, monospace';
-      c.fillText(it.la.toFixed(4) + ', ' + it.lo.toFixed(4), 72, 934);
-      // 아래: 브랜드 띠
-      c.fillStyle = '#0B4F6C'; c.fillRect(0, 1180, W, 170);
+      c.font = '500 24px Pretendard, sans-serif';
+      c.fillText('제주도착 · JEJU DOCHAK', x, 800);
+
+      c.fillStyle = '#1B2023';
+      var name = it.n;
+      c.font = '400 66px Jua, Pretendard, sans-serif';
+      if (c.measureText(name).width > W - x - 60) c.font = '400 50px Jua, Pretendard, sans-serif';
+      c.fillText(name, x, 868);
+
+      c.fillStyle = '#4C565C';
+      c.font = '400 27px Pretendard, sans-serif';
+      var sub = dateTxt + (it.rt ? '  ·  ★ ' + it.rt.toFixed(1) + ' (' + nf(it.rv) + '리뷰)' : '');
+      c.fillText(sub, x, 914);
+
+      c.fillStyle = '#7C878D';
+      c.font = '400 22px Pretendard, sans-serif';
+      var hrs = it.h || '영업시간 미등록';
+      if (hrs.length > 30) hrs = hrs.slice(0, 29) + '…';
+      c.fillText('🕘 ' + hrs, x, 952);
+
+      // 구분선 + 좌표·이동
+      c.strokeStyle = 'rgba(27,32,35,.14)'; c.lineWidth = 2;
+      c.beginPath(); c.moveTo(60, 1000); c.lineTo(W - 60, 1000); c.stroke();
+      c.fillStyle = '#4C565C';
+      c.font = '400 24px Pretendard, sans-serif';
+      var e = etaOf(it);
+      c.fillText((e.from === 'me' ? '내 위치' : '제주공항') + '에서 차량 약 ' + e.min + '분  ·  ' + e.km + 'km', 60, 1048);
+      c.fillStyle = '#9AA3A8';
+      c.font = '400 21px JetBrains Mono, ui-monospace, monospace';
+      c.fillText(it.la.toFixed(4) + ', ' + it.lo.toFixed(4), 60, 1086);
+
+      // 하단 브랜드 띠
+      c.fillStyle = '#0B4F6C'; c.fillRect(0, 1150, W, 200);
       c.fillStyle = '#FFD98A';
-      c.font = '400 56px Jua, Pretendard, sans-serif';
-      c.fillText('제주도착', 72, 1258);
+      c.font = '400 62px Jua, Pretendard, sans-serif';
+      c.fillText('제주도착', 60, 1240);
       c.fillStyle = '#CDE0E6';
-      c.font = '400 26px Pretendard, sans-serif';
-      c.fillText('제주 9개 권역 · ' + (r.name || '') + ' · ' + (it.ct || ''), 72, 1300);
+      c.font = '400 24px Pretendard, sans-serif';
+      c.fillText('제주 9개 권역 · ' + (r.name || '') + ' · ' + (it.ct || ''), 60, 1284);
       c.fillStyle = '#F29F05';
-      c.beginPath(); c.arc(W - 110, 1250, 44, 0, Math.PI * 2); c.fill();
-      c.fillStyle = '#0B4F6C'; c.font = '400 34px Jua, sans-serif';
-      c.fillText('🍊', W - 132, 1262);
+      c.beginPath(); c.arc(W - 96, 1240, 46, 0, Math.PI * 2); c.fill();
+      c.fillStyle = '#0B4F6C';
+      c.font = '400 40px Jua, sans-serif';
+      c.textAlign = 'center';
+      c.fillText('J', W - 96, 1255);
+      c.textAlign = 'start';
     }
-    drawRest();
+
+    // 상단 사진
+    var g = c.createLinearGradient(0, 0, W, 700);
+    g.addColorStop(0, accent); g.addColorStop(0.55, '#0B4F6C'); g.addColorStop(1, '#123039');
+    roundRect(c, 36, 36, W - 72, 600, 28); c.fillStyle = g; c.fill();
+
+    c.save();
+    roundRect(c, 60, 60, W - 120, 560, 20); c.clip();
+    c.fillStyle = '#0B4F6C'; c.fillRect(60, 60, W - 120, 560);
+    var img = new Image();
+    img.onload = function () {
+      var iw = img.naturalWidth, ih = img.naturalHeight;
+      var sc = Math.max((W - 120) / iw, 560 / ih);
+      var dw = iw * sc, dh = ih * sc;
+      c.drawImage(img, 60 + (W - 120 - dw) / 2, 60 + (560 - dh) / 2, dw, dh);
+      c.restore();
+      afterPhoto();
+    };
+    img.onerror = function () { c.restore(); afterPhoto(); };
+    img.src = it.ph || it.th || '';
   }
 
   function savePoster() {
@@ -2109,7 +2169,7 @@ var D = {"schema":"jeju-1.0","generatedAt":"2026-12-17 21:22","airport":{"n":"�
       '<div class="coupon"><b>🍊 첫 결제 쿠폰</b><span>탐나는전 가맹점 5,000원 이상 결제 시</span><span class="sp">데모</span></div>' +
       '<div class="coupon"><b>🚌 렌터카 주유 쿠폰</b><span>제주 주유소 결제 3% 추가 적립 안내</span><span class="sp">데모</span></div>' +
       '<p class="note" style="margin-top:8px">쿠폰은 화면 안 예시입니다 — 실제 발급·정산은 탐나는전 앱과 제주도 정책을 따릅니다. ' +
-      '<button class="lnk" data-open="tamna" type="button">탐나는전 안내</button></p>';
+      '<a class="lnk" href="https://www.jeju.go.kr/tamna/" target="_blank" rel="noopener">탐나는전 안내</a></p>';
     var amt = $('#tamAmt'), rate = $('#tamRate');
     function calc() {
       var a = Math.max(0, parseInt(amt.value || '0', 10));
