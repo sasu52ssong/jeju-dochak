@@ -829,6 +829,7 @@ html.jd2-lock { overflow: hidden; }
   margin: 0; padding: 10px 11px; border-radius: 11px; border: 1px solid var(--line);
   background: var(--tint); color: var(--ink-2); font-family: var(--read);
   font-size: 11.5px; line-height: 1.6; white-space: pre-wrap; word-break: break-word; max-height: 210px; overflow: auto;
+  user-select: text; -webkit-user-select: text;
 }
 .jd2-acts2 { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 9px; }
 .jd2-acts2 button, .jd2-acts2 a {
@@ -1147,7 +1148,7 @@ html.jd2-lock { overflow: hidden; }
           <button type="button" class="pri" id="jd18Copy">📋 문구 복사</button>
           <a id="jd18Send" href="prompt:제주도착 제휴·정보 수정 문의 — 접수함(jeju.inquiry.v1)에 남긴 내용 확인해서 처리해 줘">🗂 Pickle에 문의 남기기</a>
         </div>
-        <p class="jd2-mnote">받는 메일 주소는 정식 오픈 때 이 창구에 게시합니다. 지금은 위 문구를 복사해 두면 그대로 보낼 수 있어요.
+        <p class="jd2-mnote">받는 메일 주소는 정식 오픈 때 이 창구에 게시합니다. 지금은 위 문구를 복사해 두면 그대로 보낼 수 있어요(자동 복사가 안 되면 문구를 길게 눌러 복사).
         <b>적은 내용은 이 기기에만</b> 저장되고 서버로 전송되지 않습니다.</p>
       </div>
     </div>
@@ -3873,6 +3874,19 @@ var JD2 = {"org":["제주국제공항",33.5104,126.4914],"rad":14,"cities":[["je
     var m = el('jd18Mail');
     if (m) m.textContent = mailText();
   }
+  /* 복사가 막히는 화면(앱 안 안드로이드)에서는 문구를 선택해 두어 길게 눌러 복사하게 한다 */
+  function selectMail() {
+    var m = el('jd18Mail');
+    if (!m) return false;
+    try {
+      var r = document.createRange();
+      r.selectNodeContents(m);
+      var sel = window.getSelection();
+      sel.removeAllRanges();
+      sel.addRange(r);
+      return true;
+    } catch (e) { return false; }
+  }
   var draftT = null;
   function draftObj() {
     return {
@@ -3998,7 +4012,9 @@ var JD2 = {"org":["제주국제공항",33.5104,126.4914],"rad":14,"cities":[["je
     var cp = el('jd18Copy');
     if (cp) cp.addEventListener('click', function () {
       copyText(mailText()).then(function (ok) {
-        toast(ok ? '문의 문구를 복사했어요 — 메일·문자에 붙여넣기' : '문구를 길게 눌러 복사해 주세요', 3200);
+        if (ok) { toast('문의 문구를 복사했어요 — 메일·문자에 붙여넣기', 3200); return; }
+        selectMail();
+        toast('이 화면은 자동 복사가 막혀 있어요 — 선택된 문구를 길게 눌러 복사해 주세요', 4000);
       });
     });
     var sd = el('jd18Send');
