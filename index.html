@@ -1472,6 +1472,63 @@ html[data-theme="dark"] .jdx-hint { background: color-mix(in srgb, var(--gold) 9
 html[data-theme="dark"] .jdx-bar { background: #2B3337; }
 html[data-theme="dark"] .jdx-bar > i { background: linear-gradient(90deg, #FFC24B, #F29F05); }
 
+/* ══════════════════════════════════════════════════════════════
+   v4 — ☰ 전체 메뉴 서랍 · 맛집 메뉴별 필터 · 헤더 메뉴 버튼
+   ══════════════════════════════════════════════════════════════ */
+.jd4-menu-btn { font-size: 16px; line-height: 1; padding: 5px 10px; }
+@media (max-width: 430px) {
+  /* 360px에서도 넘침 0 — 도구 버튼은 아이콘만 */
+  #themeTx, #refreshBtn span { display: none; }
+  .mast-tools { gap: 5px; }
+  .mast-tools .tbtn { padding: 6px 9px; }
+  .brand h1 { font-size: 27px; }
+}
+
+/* 메뉴별 필터 바 (장소 목록 위) */
+.jd4-mfilter {
+  display: flex; align-items: center; gap: 8px; margin: 0 0 9px; padding: 8px 11px;
+  border-radius: 12px; border: 1px solid color-mix(in srgb, var(--tangerine) 42%, var(--line));
+  background: color-mix(in srgb, var(--tangerine) 9%, var(--card)); color: var(--ink);
+  font-size: 12px; line-height: 1.4;
+}
+.jd4-mfilter[hidden] { display: none; }
+.jd4-mf-tx { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.jd4-mf-tx b { font-family: var(--num); font-size: 12px; color: var(--tangerine); }
+.jd4-mfilter button {
+  margin-left: auto; flex: none; cursor: pointer;
+  border: 1px solid var(--line-2); background: var(--paper); color: var(--ink-2);
+  border-radius: 999px; padding: 4px 10px; font-size: 10.5px; line-height: 1.2;
+}
+.jd4-mfilter button:hover { border-color: var(--tangerine); color: var(--tangerine); }
+html[data-theme="dark"] .jd4-mf-tx b, html[data-theme="dark"] .jd4-mfilter button { color: var(--gold-2); }
+
+/* 서랍 */
+.jd4-drawer .jd4-sheet { max-height: 86vh; }
+.jd4-d-lead { margin: 0 0 10px; font-size: 11.5px; color: var(--ink-3); line-height: 1.55; }
+.jd4-d h4 { margin: 14px 0 6px; font-family: var(--disp); font-weight: 400; font-size: 13.5px; color: var(--ink); display: flex; align-items: baseline; gap: 6px; flex-wrap: wrap; }
+.jd4-d h4:first-of-type { margin-top: 2px; }
+.jd4-d h4 span { font-family: var(--read); font-weight: 400; font-size: 10.5px; color: var(--ink-3); }
+.jd4-dnote { margin: 0 0 7px; font-size: 10.5px; color: var(--ink-3); line-height: 1.5; word-break: keep-all; }
+.jd4-dgrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+.jd4-dgrid button {
+  display: flex; align-items: center; gap: 7px; width: 100%; min-width: 0; cursor: pointer;
+  border: 1px solid var(--line-2); background: var(--paper); color: var(--ink);
+  border-radius: 12px; padding: 10px 11px; text-align: left;
+  font-family: var(--read); font-size: 12px; line-height: 1.3;
+  box-shadow: 0 1px 0 rgba(27,32,35,.03);
+}
+.jd4-dgrid button:hover { border-color: var(--gold); background: var(--tint-2); }
+.jd4-dgrid button .ic { flex: none; font-size: 16px; line-height: 1; }
+.jd4-dgrid button .nm { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.jd4-dgrid button b {
+  margin-left: auto; flex: none; font-family: var(--num); font-size: 11.5px;
+  color: var(--tangerine); font-weight: 600;
+}
+.jd4-dgrid.jd4-dmenu button { background: color-mix(in srgb, var(--tangerine) 5%, var(--paper)); }
+html[data-theme="dark"] .jd4-dgrid button { background: #1F2629; }
+html[data-theme="dark"] .jd4-dgrid.jd4-dmenu button { background: #241F14; }
+@media (min-width: 720px) { .jd4-dgrid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+
 </style>
 </head>
 <body>
@@ -1489,6 +1546,8 @@ html[data-theme="dark"] .jdx-bar > i { background: linear-gradient(90deg, #FFC24
           <span id="themeIc">☀️</span><span id="themeTx">일반</span>
         </button>
         <button class="tbtn" id="refreshBtn" type="button" title="날짜·날씨·이동시간 새로고침">↻ <span>새로고침</span></button>
+        <button class="tbtn jd4-menu-btn" id="jdMenuBtn" type="button" title="전체 메뉴 — 지도 카테고리·맛집 메뉴별"
+          aria-haspopup="dialog" aria-controls="jdMenu" aria-expanded="false" aria-label="전체 메뉴 열기">☰</button>
       </div>
     </div>
     <p class="tag"><b>9개 권역</b> <b>238곳</b> · 검색 → 지도 동선 · 맛집 사진 · ✈️ 항공권</p>
@@ -1700,6 +1759,10 @@ html[data-theme="dark"] .jdx-bar > i { background: linear-gradient(90deg, #FFC24
   <!-- ═══ 4. 장소 ═══ -->
   <section class="sec" id="places">
     <h2 class="sec-h"><span class="k">📍</span> 장소<span class="sub">영업시간·이동시간·실사진</span></h2>
+    <div class="jd4-mfilter" id="jdMenuFilter" hidden>
+      <span class="jd4-mf-tx" id="jdMenuFilterTx"></span>
+      <button type="button" id="jdMenuFilterX" aria-label="메뉴 필터 해제">✕ 해제</button>
+    </div>
     <div class="catbar" id="catChips"></div>
     <div id="spotList"></div>
     <details class="jdfold" id="jdInfoFold">
@@ -1800,6 +1863,15 @@ html[data-theme="dark"] .jdx-bar > i { background: linear-gradient(90deg, #FFC24
     </dl>
     </div>
   </details>
+</div>
+
+<!-- ═══ v4: ☰ 전체 메뉴 서랍 (지도 카테고리 · 맛집 메뉴별) ═══ -->
+<div class="jd2-modal jd4-drawer" id="jdMenu" role="dialog" aria-modal="true" aria-labelledby="jdMenuT" hidden>
+  <div class="jd2-sheet jd4-sheet" role="document">
+    <div class="jd2-sh"><h3 id="jdMenuT">☰ 전체 메뉴</h3>
+      <button type="button" class="jd2-x" data-jd4-menuclose aria-label="전체 메뉴 닫기">✕</button></div>
+    <div class="jd2-sb" id="jdMenuBody"></div>
+  </div>
 </div>
 
 <div id="toast"></div>
@@ -1986,7 +2058,7 @@ var D = {"schema":"jeju-1.0","generatedAt":"2026-12-17 21:22","airport":{"n":"�
   ];
 
   var S = {
-    grp: 'all', cat: 'spots', hub: null, hubTag: null, hubG: null, mode: 'driver',
+    grp: 'all', cat: 'spots', hub: null, hubTag: null, hubG: null, menu: null, mode: 'driver',
     loc: null, wx: null, arrive: '11:00', leave: '18:30',
     taste: ['바다', '맛집'], budget: 'half', move: 'car', pb: null, baseK: null
   };
@@ -2232,8 +2304,8 @@ var D = {"schema":"jeju-1.0","generatedAt":"2026-12-17 21:22","airport":{"n":"�
     if (h.sec) { goSec(h.sec); return; }
     if (h.sheet) { hubSheet(h.sheet); return; }
     if (h.act === 'top') {
-      S.hub = null; S.hubG = null; S.cat = 'spots';
-      paintCats(); renderCards(); goSec('places');
+      S.hub = null; S.hubG = null; S.cat = 'spots'; S.menu = null;
+      paintCats(); renderCards(); paintMenuBar(); goSec('places');
       toast('평점 높은 순으로 정렬했습니다');
       return;
     }
@@ -2243,7 +2315,8 @@ var D = {"schema":"jeju-1.0","generatedAt":"2026-12-17 21:22","airport":{"n":"�
       S.hubTag = same ? null : (h.tag || null);
       S.hubG = same ? null : (h.g || null);
       S.cat = h.cat || 'spots';
-      paintCats(); renderCards(); goSec('places');
+      S.menu = null;
+      paintCats(); renderCards(); paintMenuBar(); goSec('places');
       return;
     }
   }
@@ -2412,8 +2485,8 @@ var D = {"schema":"jeju-1.0","generatedAt":"2026-12-17 21:22","airport":{"n":"�
     }).join('');
     $$('.chip', box).forEach(function (b) {
       b.addEventListener('click', function () {
-        S.cat = b.getAttribute('data-cat'); S.hub = null; S.hubTag = null; S.hubG = null;
-        paintCats(); renderCards();
+        S.cat = b.getAttribute('data-cat'); S.hub = null; S.hubTag = null; S.hubG = null; S.menu = null;
+        paintCats(); renderCards(); paintMenuBar();
       });
     });
   }
@@ -2507,10 +2580,12 @@ var D = {"schema":"jeju-1.0","generatedAt":"2026-12-17 21:22","airport":{"n":"�
     var list = catItems(S.cat, S.grp);
     if (S.hub && S.hubG) list = list.filter(function (it) { return S.hubG.indexOf(it.g) >= 0; });
     if (S.hub && S.hubTag) list = list.filter(function (it) { return hubMatch(it, S.hubTag); });
+    if (S.menu) list = list.filter(function (it) { return menuOf(it) === S.menu; });
     if (S.cat === 'spots') list = list.slice().sort(function (a, b) { return (b.rt || 0) - (a.rt || 0); });
     var head = '<div class="note" style="margin:0 0 7px">' + esc(groupDef(S.grp).id === 'all' ? '전체 9권역' : groupDef(S.grp).name) +
       ' · ' + esc(catName(S.cat)) + ' <b>' + list.length + '곳</b>' +
-      (S.hub ? ' · 필터: <b>' + esc(hubName(S.hub)) + '</b>' : '') + '</div>';
+      (S.hub ? ' · 필터: <b>' + esc(hubName(S.hub)) + '</b>' : '') +
+      (S.menu && menuDef(S.menu) ? ' · 메뉴: <b>' + esc(menuDef(S.menu).name) + '</b>' : '') + '</div>';
     if (!list.length) { box.innerHTML = head + '<div class="card note">이 조건에 맞는 곳이 없어요. 다른 권역이나 분류를 눌러 보세요.</div>'; return; }
     box.innerHTML = head + list.map(cardHtml).join('');
   }
@@ -2531,6 +2606,60 @@ var D = {"schema":"jeju-1.0","generatedAt":"2026-12-17 21:22","airport":{"n":"�
     if (tag === '올레') return /산책|탐방로|올레/.test(s);
     if (tag === '실내') return /실내|박물관|미술관|시장|동굴/.test(s);
     return true;
+  }
+
+  /* ── v4: 맛집·카페 메뉴별 분류(상호·태그 기반) ───────────── */
+  var MENU_DEFS = [
+    { id: 'heuk', name: '흑돼지·고기', ic: '🥩', re: /흑돼지|돼지|돈가|돈지|고깃|고기|갈비|삼겹|구이|숯|BBQ|정육|보리짚|오겹/ },
+    { id: 'noodle', name: '고기국수·면', ic: '🍜', re: /국수|국시|면|칼국수|라면|우동/ },
+    { id: 'sea', name: '해산물·갈치·회', ic: '🐟', re: /갈치|회|해산물|해물|전복|고등어|물회|조개|수산|생선|횟집|오징어|문어|참치|해녀|바다/ },
+    { id: 'korean', name: '한식·향토음식', ic: '🍚', re: /한식|향토|백반|국밥|탕|찌개|전|떡|죽|보말|몸국|비빔밥|정식|식당|집|마을|촌/ },
+    { id: 'cafe', name: '카페·브런치·디저트', ic: '☕', re: /카페|커피|디저트|베이커리|빵|브런치|케이크|아이스크림|도넛|다방|로스터리/ }
+  ];
+  function menuOf(it) {
+    if (!it) return '';
+    if (it.g === 'cafe') return 'cafe';
+    if (it.g !== 'eat') return '';
+    var s = it.n + ' ' + (it.t || []).join(' ') + ' ' + (it.ct || '');
+    if (MENU_DEFS[1].re.test(s)) return 'noodle';
+    if (MENU_DEFS[2].re.test(s)) return 'sea';
+    if (MENU_DEFS[0].re.test(s)) return 'heuk';
+    return 'korean';          /* 이름만으로 특정 메뉴가 드러나지 않는 식당은 향토음식으로 */
+  }
+  function menuDef(id) {
+    for (var i = 0; i < MENU_DEFS.length; i++) if (MENU_DEFS[i].id === id) return MENU_DEFS[i];
+    return null;
+  }
+  function menuItems(id, gid) {
+    return groupItems(gid || 'all', ['eat', 'cafe']).filter(function (it) { return menuOf(it) === id; });
+  }
+  function menuCounts() {
+    var c = {};
+    groupItems('all', ['eat', 'cafe']).forEach(function (it) {
+      var k = menuOf(it);
+      if (k) c[k] = (c[k] || 0) + 1;
+    });
+    return c;
+  }
+  function setMenu(id) {
+    var d = menuDef(id);
+    S.menu = d ? d.id : null;
+    if (S.menu) {
+      S.cat = 'food'; S.hub = null; S.hubTag = null; S.hubG = null;
+      paintCats();
+    }
+    renderCards(); paintMenuBar();
+    var sec = $('#places');
+    if (sec) sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+  function paintMenuBar() {
+    var bar = $('#jdMenuFilter'), tx = $('#jdMenuFilterTx');
+    if (!bar || !tx) return;
+    var d = menuDef(S.menu);
+    if (!d) { bar.hidden = true; tx.textContent = ''; return; }
+    var n = catItems('food', S.grp).filter(function (it) { return menuOf(it) === d.id; }).length;
+    tx.innerHTML = d.ic + ' ' + esc(d.name) + ' <b>' + n + '곳</b>';
+    bar.hidden = false;
   }
 
   /* 카드 안 버튼들 (위임) */
@@ -3524,7 +3653,9 @@ var D = {"schema":"jeju-1.0","generatedAt":"2026-12-17 21:22","airport":{"n":"�
     document.documentElement.setAttribute('data-mode', S.mode);
     paintMode(); renderCountdown();
     renderFlights(); paintFirst();
-    paintCats(); renderCards();
+    paintCats(); renderCards(); paintMenuBar();
+    var mfx = $('#jdMenuFilterX');
+    if (mfx) mfx.addEventListener('click', function () { setMenu(null); });
     renderTreasure(); renderPhoto(); renderTam(); loadRally(); renderRally();
     paintSecNav();
 
@@ -3573,11 +3704,17 @@ var D = {"schema":"jeju-1.0","generatedAt":"2026-12-17 21:22","airport":{"n":"�
   window.__jejuSelect = function (k) { if (k) selectRegion(k); };
   window.__jejuAct = function (cat) {
     if (!cat) return;
-    S.cat = cat; S.hub = null; S.hubTag = null; S.hubG = null;
-    paintCats(); renderCards();
+    S.cat = cat; S.hub = null; S.hubTag = null; S.hubG = null; S.menu = null;
+    paintCats(); renderCards(); paintMenuBar();
   };
 
   /* ── v3 모듈(검색창·하단 메뉴)이 쓰는 연결 고리 ─────────────── */
+  window.__jejuMenu = function (id) { setMenu(id); return S.menu; };
+  window.__jejuMenuList = function (id) {
+    return menuItems(id || S.menu).map(function (it) { return { n: it.n, g: it.g, m: menuOf(it) }; });
+  };
+  window.__jejuMenuCounts = menuCounts;
+
   window.__JDV3S = {
     region: function (k) { if (k) selectRegion(k, true); },   /* 권역만 바꾸고 화면은 안 옮김 */
     cat: function (c) { window.__jejuAct(c); },
@@ -6013,11 +6150,149 @@ var JD2 = {"org":["제주국제공항",33.5104,126.4914],"rad":14,"cities":[["je
     });
   }
 
+  /* ─────────────────── ⑥ ☰ 전체 메뉴 서랍 ─────────────────── */
+  var MENU_ORDER = [
+    { id: 'heuk', ic: '🥩', name: '흑돼지·고기' },
+    { id: 'noodle', ic: '🍜', name: '고기국수·면' },
+    { id: 'sea', ic: '🐟', name: '해산물·갈치·회' },
+    { id: 'korean', ic: '🍚', name: '한식·향토음식' },
+    { id: 'cafe', ic: '☕', name: '카페·브런치·디저트' }
+  ];
+  function itemCounts() {
+    var c = { spots: 0, food: 0, stays: 0, parking: 0, market: 0, energy: 0, rental: 0, cafe: 0 };
+    var items = (window.D && window.D.items) || [];
+    items.forEach(function (it) {
+      if (it.g === 'spots') c.spots++;
+      else if (it.g === 'eat' || it.g === 'cafe') { c.food++; if (it.g === 'cafe') c.cafe++; }
+      else if (it.g === 'stays') c.stays++;
+      else if (it.g === 'parking') c.parking++;
+      else if (it.g === 'markets' || it.g === 'marts') c.market++;
+      else if (it.g === 'energy') c.energy++;
+      else if (it.g === 'rental') c.rental++;
+    });
+    return c;
+  }
+  function menuCounts() {
+    try { return (window.__jejuMenuCounts && window.__jejuMenuCounts()) || {}; }
+    catch (e) { return {}; }
+  }
+  function menuBoot() {
+    var btn = el('jdMenuBtn'), dlg = el('jdMenu'), body = el('jdMenuBody');
+    if (!btn || !dlg || !body) return;
+
+    function cell(attr, val, ic, name, n) {
+      return '<button type="button" ' + attr + '="' + val + '">' +
+        '<span class="ic" aria-hidden="true">' + ic + '</span>' +
+        '<span class="nm">' + esc(name) + '</span>' +
+        (n == null ? '' : '<b>' + n + '</b>') + '</button>';
+    }
+    function build() {
+      var c = itemCounts(), mc = menuCounts();
+      var h = '<div class="jd4-d">';
+      h += '<p class="jd4-d-lead">지도·목록의 카테고리와 맛집 메뉴를 여기서 바로 엽니다. 숫자는 수록 항목 수입니다.</p>';
+      h += '<h4>🗺️ 지도 전체 카테고리</h4><div class="jd4-dgrid">' +
+        cell('data-jd4-cat', 'spots', '🏞️', '명소', c.spots) +
+        cell('data-jd4-cat', 'food', '🍽️', '맛집·카페', c.food) +
+        cell('data-jd4-cat', 'stays', '🛏️', '숙소', c.stays) +
+        cell('data-jd4-cat', 'parking', '🅿️', '주차', c.parking) +
+        cell('data-jd4-cat', 'market', '🧺', '시장·마트', c.market) +
+        cell('data-jd4-cat', 'energy', '⛽', '주유·충전', c.energy) +
+        cell('data-jd4-go', 'travel', '✈️', '항공·렌터카', c.rental) +
+        '</div>';
+      h += '<h4>🍽️ 제주 맛집 — 메뉴별 <span>' + c.food + '곳(맛집 ' + (c.food - c.cafe) + ' · 카페 ' + c.cafe + ')</span></h4>' +
+        '<p class="jd4-dnote">상호·태그로 나눈 분류입니다 — 누르면 그 메뉴만 목록에 남습니다.</p><div class="jd4-dgrid jd4-dmenu">';
+      MENU_ORDER.forEach(function (m) { h += cell('data-jd4-menu', m.id, m.ic, m.name, mc[m.id] || 0); });
+      h += '</div>';
+      h += '<h4>🎁 그 밖에</h4><div class="jd4-dgrid">' +
+        cell('data-jd4-go', 'play', '🏴‍☠️', '보물찾기', null) +
+        cell('data-jd4-go', 'tam', '💳', '탐나는전', null) +
+        cell('data-jd4-go', 'decide', '🧭', '오늘 어디 가지?', null) +
+        cell('data-jd4-go', 'route', '🗺️', '지도·동선', null) +
+        '</div></div>';
+      body.innerHTML = h;
+    }
+    function go(sec) {
+      var node = el(sec);
+      if (node) { try { node.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) {} }
+    }
+    function close() {
+      dlg.hidden = true;
+      if (!document.querySelector('.jd2-modal:not([hidden])')) document.documentElement.classList.remove('jd2-lock');
+      btn.setAttribute('aria-expanded', 'false');
+      try { btn.focus({ preventScroll: true }); } catch (e) {}
+    }
+    function open() {
+      build();
+      dlg.hidden = false;
+      document.documentElement.classList.add('jd2-lock');
+      btn.setAttribute('aria-expanded', 'true');
+      var f = dlg.querySelector('button');
+      setTimeout(function () { if (f) { try { f.focus({ preventScroll: true }); } catch (e) {} } }, 60);
+    }
+    btn.addEventListener('click', function () { if (dlg.hidden) open(); else close(); });
+    dlg.addEventListener('click', function (ev) {
+      var t = ev.target;
+      if (!t || !t.closest) return;
+      if (t.closest('[data-jd4-menuclose]') || t === dlg) { close(); return; }
+      var cat = t.closest('[data-jd4-cat]');
+      if (cat) {
+        close();
+        var key = cat.getAttribute('data-jd4-cat');
+        try { if (window.__jejuAct) window.__jejuAct(key); } catch (e) {}
+        setTimeout(function () { go('places'); }, 60);
+        return;
+      }
+      var m = t.closest('[data-jd4-menu]');
+      if (m) {
+        close();
+        var mk = m.getAttribute('data-jd4-menu');
+        setTimeout(function () {
+          try { if (window.__jejuMenu) window.__jejuMenu(mk); } catch (e) {}
+        }, 80);
+        return;
+      }
+      var g = t.closest('[data-jd4-go]');
+      if (g) {
+        var to = g.getAttribute('data-jd4-go');
+        close();
+        setTimeout(function () {
+          if (to === 'travel') go('travel');
+          else if (to === 'play') go('play');
+          else if (to === 'decide') go('decide');
+          else if (to === 'route') go('map');
+          else if (to === 'tam') {
+            var f = el('tamFold');
+            if (f && !f.open) f.open = true;
+            var tb = el('tamBox');
+            if (tb) { try { tb.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) {} }
+          }
+        }, 80);
+      }
+    });
+    document.addEventListener('keydown', function (ev) {
+      if ((ev.key === 'Escape' || ev.key === 'Esc') &&
+          (!dlg.hidden || btn.getAttribute('aria-expanded') === 'true')) close();
+    });
+    /* 다른 경로(배경 탭·Esc 등 기존 모달 처리)로 닫혀도 버튼 상태를 맞춘다 */
+    if (window.MutationObserver) {
+      try {
+        new MutationObserver(function () {
+          btn.setAttribute('aria-expanded', dlg.hidden ? 'false' : 'true');
+          if (dlg.hidden && !document.querySelector('.jd2-modal:not([hidden])')) {
+            document.documentElement.classList.remove('jd2-lock');
+          }
+        }).observe(dlg, { attributes: true, attributeFilter: ['hidden'] });
+      } catch (e) {}
+    }
+    window.__JD4menu = { open: open, close: close, state: function () { return { open: !dlg.hidden, expanded: btn.getAttribute('aria-expanded') }; } };
+  }
+
   function boot() {
     hintBoot();
     paintBasis();
     scrollBoot();
     scrollHintBoot();
+    menuBoot();
     document.addEventListener('jd:loc', function () { paintBasis(); setTimeout(paintBasis, 900); });
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
