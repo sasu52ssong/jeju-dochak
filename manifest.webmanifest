@@ -1,0 +1,46 @@
+{
+ "name": "제주도착 — 제주 9개 권역 여행",
+ "short_name": "제주도착",
+ "description": "제주 9개 권역 71곳 실사진 · 항공권·렌터카·공항 도착시간·플랜B·보물찾기",
+ "lang": "ko",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "orientation": "portrait",
+ "background_color": "#FAF6EE",
+ "theme_color": "#0B4F6C",
+ "icons": [
+  {
+   "src": "icons/icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icons/icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icons/icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ],
+ "shortcuts": [
+  {
+   "name": "오늘 어디 가지?",
+   "url": "./#decide"
+  },
+  {
+   "name": "9권역 지도",
+   "url": "./#map"
+  },
+  {
+   "name": "보물찾기",
+   "url": "./#play"
+  }
+ ]
+}
