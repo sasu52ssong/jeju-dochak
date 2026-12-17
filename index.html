@@ -694,6 +694,24 @@ footer.foot a { color: #CDE0E6; }
 .jd2-acts .jd2-ka { background: #FEE500; border-color: #FEE500; color: #2B1D00; font-weight: 600; }
 .jd2-acts .jd2-na { background: #03C75A; border-color: #03C75A; color: #FFFFFF; font-weight: 600; }
 .jd2-note { margin-top: 7px; color: var(--ink-3); font-size: 9.8px; line-height: 1.45; word-break: keep-all; }
+/* 앱 안에서는 새 창이 안 열린다 — 검색어를 길게 눌러 복사할 수 있게 보여 준다 */
+.jd2-pick {
+  margin: 0 0 10px; padding: 9px 11px; border-radius: var(--r-s);
+  border: 1px dashed color-mix(in srgb, var(--sea-2) 42%, var(--line));
+  background: color-mix(in srgb, var(--sea-2) 6%, var(--card));
+}
+.jd2-pick[hidden] { display: none; }
+.jd2-pick .jd2-pk-h { display: flex; align-items: baseline; gap: 6px; font-size: 11px; color: var(--ink-2); }
+.jd2-pick .jd2-pk-h b { font-family: var(--disp); font-weight: 400; color: var(--ink); }
+.jd2-pick .jd2-pk-h button {
+  margin-left: auto; border: 1px solid var(--line); background: var(--paper); color: var(--ink-2);
+  border-radius: 999px; padding: 3px 9px; font-size: 10.5px; cursor: pointer;
+}
+.jd2-pick .jd2-url {
+  user-select: text; -webkit-user-select: text;
+  margin: 5px 0 0; font-family: var(--num); font-size: 11px; line-height: 1.5;
+  color: var(--ink); word-break: break-all; white-space: pre-wrap;
+}
 
 /* 넓은 화면: 가는 길 추천은 두 줄로 */
 @media (min-width: 860px) {
@@ -2959,6 +2977,28 @@ var JD2 = {"org":["제주국제공항",33.5104,126.4914],"rad":14,"cities":[["je
     return Promise.resolve(copy(txt));
   }
 
+  /* 앱 안에서 새 창·클립보드가 막힐 때 — 붙여넣을 글자를 골라 보여 준다 */
+  var PK = null;
+  function showPick(title, txt) {
+    if (!PK) return false;
+    var h = PK.querySelector('.jd2-pk-h b');
+    var u = PK.querySelector('.jd2-url');
+    if (h) h.textContent = title;
+    if (u) {
+      u.textContent = txt;
+      try {
+        var r = document.createRange();
+        r.selectNodeContents(u);
+        var sel = window.getSelection();
+        sel.removeAllRanges();
+        sel.addRange(r);
+      } catch (e) {}
+    }
+    PK.hidden = false;
+    return true;
+  }
+  function hidePick() { if (PK) PK.hidden = true; }
+
   /* ── 출발지: 화면의 '내 위치'(jd.loc.v1) 또는 제주공항 ── */
   function origin() {
     try {
@@ -3321,8 +3361,12 @@ var JD2 = {"org":["제주국제공항",33.5104,126.4914],"rad":14,"cities":[["je
     try { w = window.open(url, '_blank', 'noopener'); } catch (e) {}
     if (!w) {
       var txt = o.n + ' ' + o.la.toFixed(5) + ',' + o.lo.toFixed(5);
-      toast(copy(txt) ? '앱 창이 막혀 "' + o.n + '" 검색어를 복사했어요 — 지도 앱에 붙여넣기'
-                     : '지도 앱에서 "' + o.n + '"을(를) 검색하세요', 3200);
+      if (copy(txt)) {
+        toast('앱 창이 막혀 "' + o.n + '" 검색어를 복사했어요 — 지도 앱에 붙여넣기', 3200);
+        showPick(o.n + ' — 지도 앱에 붙여넣기', txt);
+      } else {
+        showPick(o.n + ' — 길게 눌러 복사한 뒤 지도 앱에 붙여넣기', txt);
+      }
       return;
     }
     toast(o.n + ' 길찾기를 열었어요');
@@ -3552,8 +3596,12 @@ var JD2 = {"org":["제주국제공항",33.5104,126.4914],"rad":14,"cities":[["je
     if (w) { try { w.opener = null; } catch (e2) {} }
     if (!w) {
       var ok = copy(routeText());
-      toast(ok ? '앱 안에서는 새 창이 막혀서 경유지 순서를 복사했어요 — 카카오맵·티맵에 붙여넣으세요'
-               : '카카오맵·티맵에서 경유지 순서대로 검색하세요 — ' + routeText().slice(0, 24), 3600);
+      if (ok) {
+        toast('앱 안에서는 새 창이 막혀서 경유지 순서를 복사했어요 — 카카오맵·티맵에 붙여넣으세요', 3600);
+      } else {
+        toast('앱 안에서는 새 창이 안 열려요 — 아래 경유지 순서를 길게 눌러 복사하세요', 4000);
+      }
+      showPick('경유지 순서 — 카카오맵·티맵에 붙여넣기', routeText() + '\n' + r.url);
       return;
     }
     toast(r.cut ? '경유지가 많아 앞 6곳까지 길찾기를 열었어요'
@@ -3649,6 +3697,15 @@ var JD2 = {"org":["제주국제공항",33.5104,126.4914],"rad":14,"cities":[["je
     lab.className = 'jd2-lab';
     lab.setAttribute('aria-hidden', 'true');
     mapBody.appendChild(lab);
+    PK = document.createElement('div');
+    PK.className = 'jd2-pick';
+    PK.hidden = true;
+    PK.innerHTML = '<div class="jd2-pk-h"><b>붙여넣을 글자</b>' +
+      '<button type="button" data-jd2-pickx="1">닫기</button></div><p class="jd2-url"></p>';
+    nav.parentNode.insertBefore(PK, nav.nextSibling);
+    PK.addEventListener('click', function (ev) {
+      if (ev.target && ev.target.closest && ev.target.closest('[data-jd2-pickx]')) hidePick();
+    });
     load();
     setOn(st.on);
     setTimeout(relayout, 260);
