@@ -4428,6 +4428,16 @@ var JD2 = {"org":["제주국제공항",33.5104,126.4914],"rad":14,"cities":[["je
   var REGN = {}, SHORT = {};
   (D.regions || []).forEach(function (r) { REGN[r.k] = r.name; SHORT[r.k] = r.short || r.name; });
 
+  /* 내비 바(동선)의 ‘가는 길 추천’ 썸네일 훅 — v2.js fillThumbs()가 이 전역을 읽는다.
+     키: 권역 짧은 이름|가게 이름 → 값: [[역할, 사진], …] (카드 갤러리와 같은 사진) */
+  var EP = {};
+  (D.items || []).forEach(function (it) {
+    if ((it.g === 'eat' || it.g === 'cafe') && it.gal && it.gal.length) {
+      EP[(SHORT[it.rk] || '') + '|' + it.n] = it.gal;
+    }
+  });
+  window.JEJU_EAT_PHOTO_DATA = EP;
+
   var CATL = {
     spots: '관광명소', eat: '맛집', cafe: '카페', stays: '숙소', parking: '주차',
     markets: '시장', marts: '마트', energy: '주유·충전', rental: '렌터카'
