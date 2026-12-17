@@ -1,5 +1,5 @@
 /* 제주도착 서비스워커 — 오프라인에서도 뜨게 */
-const CACHE = 'jeju-dochak-v1';
+const CACHE = 'jeju-dochak-v2';
 const ASSETS = [
   './',
   './index.html',
