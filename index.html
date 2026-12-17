@@ -695,6 +695,12 @@ footer.foot a { color: #CDE0E6; }
 .jd2-acts .jd2-na { background: #03C75A; border-color: #03C75A; color: #FFFFFF; font-weight: 600; }
 .jd2-note { margin-top: 7px; color: var(--ink-3); font-size: 9.8px; line-height: 1.45; word-break: keep-all; }
 
+/* 넓은 화면: 가는 길 추천은 두 줄로 */
+@media (min-width: 860px) {
+  .jd2-nlist { grid-template-columns: 1fr 1fr; gap: 6px; }
+  .jd2-ni .nm { font-size: 12.5px; }
+}
+
 /* 운전자 모드: 글자·버튼을 키우고 대비를 올린다 */
 html[data-mode="driver"] .jd2-nav { font-size: 12.5px; }
 html[data-mode="driver"] .jd2-top .jd2-km { font-size: 21px; }
