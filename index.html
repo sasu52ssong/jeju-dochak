@@ -1065,6 +1065,13 @@ html[data-theme="dark"] .bnav button[aria-current="true"] { color: var(--gold-2)
 }
 .adnote b { color: var(--ink); }
 
+/* 넓은 화면에서는 갤러리를 카드 왼쪽 3칸 썸네일로 (180×120 원본을 늘리지 않게) */
+@media (min-width: 860px) {
+  .spot.has-gal { grid-template-columns: 330px minmax(0, 1fr); gap: 12px; align-items: start; }
+  .spot.has-gal .gal-cell { aspect-ratio: 1 / 1; }
+  .spot.has-gal .gal-bd { font-size: 9px; }
+}
+
 </style>
 </head>
 <body>
