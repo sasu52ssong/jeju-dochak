@@ -4792,6 +4792,17 @@ var JD2 = {"org":["제주국제공항",33.5104,126.4914],"rad":14,"cities":[["je
       lbOpen(it2, 0);
     }
   }, true);
+  /* 갤러리 사진이 잠깐 실패(503 등)하면 한 번만 다시 불러온다 — 주소에 표시를 붙여 캐시된 실패를 피한다 */
+  document.addEventListener('error', function (ev) {
+    var im = ev.target;
+    if (!im || im.tagName !== 'IMG' || !im.closest || !im.closest('.gal-cell')) return;
+    if (im.getAttribute('data-retry')) return;
+    im.setAttribute('data-retry', '1');
+    var src = im.getAttribute('src') || '';
+    if (!src) return;
+    setTimeout(function () { im.src = src + (src.indexOf('?') < 0 ? '?r=1' : '&r=1'); }, 1200);
+  }, true);
+
   /* 갤러리 칸은 키보드로도 열린다 */
   Array.prototype.forEach.call(document.querySelectorAll('.gal-cell'), function (c) {
     c.addEventListener('keydown', function (ev) {
