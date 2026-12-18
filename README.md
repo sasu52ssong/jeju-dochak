@@ -6,4 +6,4 @@ GitHub Pages 배포본입니다. 저장소 Settings → Pages → Branch: `main`
 python3 work_jeju/build_app.py pwa
 ```
 
-캐시 버전: `jeju-dochak-v4` (`sw.js`)
+캐시 버전: `jeju-dochak-v4b` (`sw.js`)

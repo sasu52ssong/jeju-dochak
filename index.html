@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>제주도착</title>
 <meta name="theme-color" content="#0B4F6C">
-<meta name="description" content="제주 9개 권역 238곳 · 맛집·카페 72곳 사진 216장 · 검색하면 바로 지도 동선 · 내 동선 링크·체크리스트·이미지 공유 · 구글 검색 연동. 제주도착 4.0">
+<meta name="description" content="제주 9개 권역 238곳 · 맛집·카페 72곳 사진 216장 · 검색하면 바로 지도 동선 · 내 동선 링크·체크리스트·이미지 공유 · 구글 검색 연동. 제주도착 4.1">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="제주도착">
 <link rel="manifest" href="manifest.webmanifest">
@@ -581,6 +581,36 @@ footer.foot a { color: #CDE0E6; }
 .jd2-rs:hover:not(:disabled) { border-color: var(--tangerine); color: var(--tangerine); }
 .jd2-rs:disabled { opacity: .42; cursor: default; }
 .jd2-hint { color: var(--ink-3); font-size: 10.5px; line-height: 1.35; word-break: keep-all; }
+/* v4b: 지도 동선 컨트롤 줄 오른쪽 ↻ 새로고침 — 360px·390px에서도 라벨 그대로, 줄 오른쪽 끝에 상시 */
+.jd2-sub { display: contents; }
+.jd2-rf {
+  display: inline-flex; align-items: center; gap: 4px; cursor: pointer;
+  margin-left: auto; flex: 0 0 auto; white-space: nowrap;
+  border: 1px solid color-mix(in srgb, var(--sea) 32%, var(--line-2));
+  background: var(--card); color: var(--ink);
+  border-radius: 999px; padding: 6px 11px;
+  font-family: var(--disp); font-size: 12.5px; line-height: 1.2;
+  box-shadow: 0 1px 0 rgba(27,32,35,.04);
+}
+.jd2-rf:hover, .jd2-rf:focus-visible { border-color: var(--tangerine); color: var(--tangerine); }
+.jd2-rf:active { transform: translateY(1px); }
+.jd2-rf:disabled { opacity: .42; cursor: default; }
+html[data-theme="dark"] .jd2-rf { border-color: var(--line-2); background: var(--card); color: var(--ink); }
+html[data-theme="dark"] .jd2-rf:hover, html[data-theme="dark"] .jd2-rf:focus-visible { border-color: var(--gold-2); color: var(--gold-2); }
+@media (max-width: 430px) {
+  /* 좁은 화면: [동선 그리기·손가락 힌트] ... [↻ 새로고침] 한 줄, 그 아래 [↺ 동선 초기화] [힌트] */
+  .jd4-btns { order: 1; }
+  .jd2-rf { order: 2; font-size: 11px; padding: 5px 8px; }
+  .jd2-sub {
+    order: 3; display: flex; align-items: center; flex-wrap: wrap;
+    gap: 5px 8px; min-width: 0; max-width: 100%;
+  }
+  .jd2-sub .jd2-hint { min-width: 0; flex: 1 1 0; }
+}
+@media (max-width: 380px) {
+  .jd2-ctl { padding: 0; gap: 5px 6px; }
+  .jd2-sub { gap: 5px 6px; }
+}
 
 /* 지도 위 오버레이 */
 .mapbody svg.jd2-svg { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 2; pointer-events: none; }
@@ -1539,7 +1569,7 @@ html[data-theme="dark"] .jd4-dgrid.jd4-dmenu button { background: #241F14; }
       <div class="brand">
         <h1>제주도착</h1>
         <span class="dot">🍊</span>
-        <span class="ver">4.0</span>
+        <span class="ver">4.1</span>
       </div>
       <div class="mast-tools">
         <button class="tbtn" id="themeBtn" type="button" aria-pressed="false" title="일반/다크 전환">
@@ -1604,9 +1634,15 @@ html[data-theme="dark"] .jd4-dgrid.jd4-dmenu button { background: #241F14; }
           aria-label="지도 동선 그리기 켜기 — 핀을 순서대로 누르면 동선이 그려집니다">
           <span class="f" aria-hidden="true">👈</span> 눌러서 동선 그리기</button>
       </span>
-      <button type="button" class="jd2-rs" id="jd2Reset" aria-controls="jd2Nav" disabled>
-        <span aria-hidden="true">↺</span> 동선 초기화</button>
-      <span class="jd2-hint" id="jd2Hint">핀을 순서대로 누르면 동선·시간·거리가 그려집니다</span>
+      <span class="jd2-sub">
+        <button type="button" class="jd2-rs" id="jd2Reset" aria-controls="jd2Nav" disabled>
+          <span aria-hidden="true">↺</span> 동선 초기화</button>
+        <span class="jd2-hint" id="jd2Hint">핀을 순서대로 누르면 동선·시간·거리가 그려집니다</span>
+      </span>
+      <button type="button" class="jd2-rf" id="jd2Refresh"
+        title="현재 위치 기준 도착시간·일출일몰·날씨·지도 핀을 다시 계산"
+        aria-label="지도 동선 새로고침 — 현재 위치 기준 도착시간·일출일몰·날씨·지도 핀 다시 계산">
+        <span aria-hidden="true">↻</span> 새로고침</button>
     </div>
     <div class="mapbox" id="mapbox">
       <div class="mapbody">
@@ -1810,13 +1846,14 @@ html[data-theme="dark"] .jd4-dgrid.jd4-dmenu button { background: #241F14; }
     <summary>
       <span class="jdf-ic" aria-hidden="true">🆕</span>
       <span class="jdf-tt">업데이트 · 제주 소식</span>
-      <span class="jdf-sum"><b class="jd18-badge">v4</b> 첫 화면 정리 · 동선 공유 · 구글 검색 · 손가락 힌트</span>
+      <span class="jdf-sum"><b class="jd18-badge">v4b</b> 지도 위 ↻ 새로고침 · 24개 허브 지도 아래</span>
       <span class="jdf-more"><span class="o">자세히 펼치기</span><span class="c">접기</span> <i aria-hidden="true">▾</i></span>
     </summary>
     <div class="jdf-body">
       <div class="jd18-nh"><h3>🆕 업데이트 · 제주 소식</h3>
-        <span class="jd18-badge">v4</span><span class="jd18-day">2026.12.18</span></div>
+        <span class="jd18-badge">v4b</span><span class="jd18-day">2026.12.18</span></div>
       <ul class="jd18-nl">
+        <li><span class="jd18-ni" aria-hidden="true">↻</span><span><b>지도 위 새로고침</b> — 동선 컨트롤 줄 오른쪽 <b>↻ 새로고침</b> 한 번으로 현재 위치 기준 <b>도착시간·일출일몰·날씨·지도 핀</b>을 즉시 다시 계산</span></li>
         <li><span class="jd18-ni" aria-hidden="true">🔗</span><span><b>내 동선 저장·공유</b> — 경유지 순서가 담긴 <b>공유 링크</b>(?route=), 카톡에 붙여넣을 <b>체크리스트</b>, 1080px <b>동선 이미지 카드</b> 저장</span></li>
         <li><span class="jd18-ni" aria-hidden="true">🗺️</span><span><b>검색 → 지도·동선</b> — 검색창 바로 아래에 9권역 지도를 두고, 동선 그리기 버튼을 강조(꺼져 있을 때 움직이는 👈 손가락 안내)</span></li>
         <li><span class="jd18-ni" aria-hidden="true">🔎</span><span><b>구글 검색 연동</b> — 앱에 없는 신상 가게·주소는 검색 결과 아래 <b>Google 지도 / Google 검색</b> 버튼 한 번으로</span></li>
@@ -1832,7 +1869,7 @@ html[data-theme="dark"] .jd4-dgrid.jd4-dmenu button { background: #241F14; }
   </details>
 
   <footer class="foot">
-    <p><b>제주도착 4.0</b> — 제주 9개 권역 여행 플랫폼. 명소·맛집·숙소·주차·시장·주유 데이터는 Google Maps 조회값(2026-12-17 21:22)이고,
+    <p><b>제주도착 4.1</b> — 제주 9개 권역 여행 플랫폼. 명소·맛집·숙소·주차·시장·주유 데이터는 Google Maps 조회값(2026-12-17 21:22)이고,
     비행시간은 한국공항공사 동계 스케줄 기준입니다. 이동시간은 도로 우회를 반영한 <b>추정치</b>이며, 영업시간·입산·결항은 방문 전에 다시 확인하세요.</p>
     <p style="margin-top:8px">실사진 71장 + 맛집·카페 사진 216장 · 수록 238곳은 일반 관광정보(유료 광고·제휴는 별도 표기) · 캐릭터 9종 · <span id="footLoc">제주공항 기준</span></p>
     <p style="margin-top:8px"><a href="prompt:제주도착 앱에서 고치고 싶은 점 알려줘 — ">✍️ 이 앱에 바라는 점 보내기</a></p>
@@ -2462,7 +2499,7 @@ var D = {"schema":"jeju-1.0","generatedAt":"2026-12-17 21:22","airport":{"n":"�
       }).catch(function () { clearTimeout(tm); });
   }
 
-  function askLoc(silent) {
+  function askLoc(silent, fresh) {
     if (!navigator.geolocation) { if (!silent) toast('이 기기에서는 위치를 쓸 수 없어요 — 제주공항 기준으로 계산합니다'); return; }
     navigator.geolocation.getCurrentPosition(function (pos) {
       setLoc(pos.coords.latitude, pos.coords.longitude);
@@ -2471,7 +2508,7 @@ var D = {"schema":"jeju-1.0","generatedAt":"2026-12-17 21:22","airport":{"n":"�
     }, function () {
       if (!silent) toast('위치 권한이 없어 제주공항 기준으로 계산합니다');
       paintLocLine();
-    }, { enableHighAccuracy: false, timeout: 8000, maximumAge: 300000 });
+    }, { enableHighAccuracy: false, timeout: 8000, maximumAge: fresh ? 0 : 300000 });
   }
 
   /* ── 장소 카드 ─────────────────────────────────────────── */
@@ -3666,14 +3703,27 @@ var D = {"schema":"jeju-1.0","generatedAt":"2026-12-17 21:22","airport":{"n":"�
       });
     });
 
-    var rb = $('#refreshBtn');
-    if (rb) rb.addEventListener('click', function () {
+    /* ── v4b: 새로고침 — 현재 위치 기준 도착시간·일출일몰·날씨·지도 핀을 즉시 다시 계산 ── */
+    function refreshAll(where) {
       S.wx = null;
       try { sessionStorage.removeItem('jd.wx.v1'); } catch (e) {}
-      paintDate(); paintWeather(); paintSun(); paintFirst(); renderCards(); renderCountdown();
+      paintDate();
+      renderPins(); paintPins();
+      paintWeather(); paintSun(); paintFirst(); renderCards(); renderCountdown();
       setTimeout(paintWxLine, 1200);
-      toast('새로고침 — 날짜·날씨·이동시간을 다시 계산했어요');
-    });
+      /* 동선 내비 바(toast 포함)·지도 핀 선택 표시도 새 위치·새 시각으로 다시 그린다 */
+      try { if (window.__JD2 && window.__JD2.refresh) window.__JD2.refresh(); } catch (e) {}
+      try { document.dispatchEvent(new CustomEvent('jd:loc')); } catch (e) {}
+      try { if (window.__JD4syncTap) window.__JD4syncTap(); } catch (e) {}
+      if (navigator.geolocation) askLoc(true, true);
+      if (where === 'map') toast('새로고침 — 현재 위치 기준 도착시간·일출일몰·날씨·지도 핀을 다시 계산했어요', 3200);
+      else toast('새로고침 — 날짜·날씨·이동시간을 다시 계산했어요');
+    }
+    var rb = $('#refreshBtn');
+    if (rb) rb.addEventListener('click', function () { refreshAll('head'); });
+    var mrf = $('#jd2Refresh');
+    if (mrf) mrf.addEventListener('click', function () { refreshAll('map'); });
+    window.__JDrefresh = refreshAll;
     var lb = $('#locBtn');
     if (lb) lb.addEventListener('click', function () { askLoc(false); });
     var fa = $('#firstArrive');
@@ -4636,6 +4686,7 @@ var JD2 = {"org":["제주국제공항",33.5104,126.4914],"rad":14,"cities":[["je
     on: function () { return st.on; },
     ids: function () { return st.ids.slice(); },
     toggle: function (v) { setOn(v); },
+    refresh: function () { refresh(false); },
     reset: function () { st.ids = []; save(); refresh(true); },
     add: function (id) { tap(id); },
     data: function () {
