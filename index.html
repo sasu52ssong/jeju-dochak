@@ -5,16 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>제주도착</title>
 <meta name="theme-color" content="#0B4F6C">
-<meta name="description" content="제주 9개 권역 238곳 · 맛집·카페 72곳 사진 216장 · 검색하면 바로 지도 동선 · 내 동선 링크·체크리스트·이미지 공유 · 구글 검색 연동. 제주도착 4.1">
+<meta name="description" content="제주 9개 권역 238곳 · 맛집·카페 72곳 사진 216장 · 검색하면 바로 지도 동선 · 내 동선 링크·체크리스트·이미지 공유 · 구글 검색 연동 · 🎁 쿠폰 게임. 제주도착 4.2">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="제주도착">
-<link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
-<link rel="apple-touch-icon" href="icons/icon-192.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&family=JetBrains+Mono:wght@500&display=swap">
-<meta name="mobile-web-app-capable" content="yes">
+
 <style>
 /* ══════════════════════════════════════════════════════════════
    제주도착 2.0 — 감귤 라벨 + 현무암 돌담
@@ -1559,6 +1553,81 @@ html[data-theme="dark"] .jd4-dgrid button { background: #1F2629; }
 html[data-theme="dark"] .jd4-dgrid.jd4-dmenu button { background: #241F14; }
 @media (min-width: 720px) { .jd4-dgrid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 
+/* ══════════════════════════════════════════════════════════════
+   v4c — 첫 화면 동행 랠리 줄 + 🎁 쿠폰 게임 👈 배지 (움직이는 손가락)
+   ══════════════════════════════════════════════════════════════ */
+.jdc-row {
+  display: flex; align-items: center; gap: 7px; flex-wrap: wrap;
+  margin-top: 10px; max-width: 100%;
+}
+.jdc-rally {
+  flex: 1 1 auto; min-width: 0; max-width: 100%;
+  display: inline-flex; align-items: center; gap: 7px;
+  padding: 5px 10px 5px 6px; cursor: pointer; text-align: left;
+  border: 1px solid rgba(242,159,5,.52); border-radius: 999px;
+  background: rgba(255,255,255,.07); color: #F7F2E6;
+  transition: background .18s ease, border-color .18s ease, transform .18s ease;
+}
+.jdc-rally:hover, .jdc-rally:focus-visible {
+  background: rgba(242,159,5,.18); border-color: rgba(255,194,75,.9); transform: translateY(-1px);
+}
+.jdc-rally:active { transform: translateY(0); }
+.jdc-ico {
+  flex: none; display: grid; place-items: center;
+  width: 28px; height: 28px; border-radius: 50%; font-size: 14px;
+  background: rgba(242,159,5,.2); border: 1px solid rgba(242,159,5,.42);
+}
+.jdc-tx {
+  min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  font-family: var(--disp); font-size: 13.5px; line-height: 1.2; color: #FBF4E2;
+}
+.jdc-sub { font-family: var(--read); font-size: 11.5px; color: #CDE0E6; }
+.jdc-arw { flex: none; font-size: 12px; line-height: 1; color: #FFC24B; }
+
+/* 🎁 쿠폰 게임 — 포인트(감귤 골드) 테두리·배경 + 부드럽게 움직이는 👈 */
+.jdc-coupon {
+  flex: 0 0 auto; white-space: nowrap; cursor: pointer;
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 5px 11px 5px 9px; border-radius: 999px;
+  border: 1.5px solid #FFC24B;
+  background: linear-gradient(180deg, rgba(242,159,5,.34) 0%, rgba(242,159,5,.17) 100%);
+  color: #FFF7E2; font-family: var(--disp); font-size: 12.5px; line-height: 1.15;
+  box-shadow: 0 0 0 3px rgba(242,159,5,.15), 0 6px 14px -10px rgba(0,0,0,.9);
+  animation: jdcGlow 2.6s ease-in-out infinite;
+}
+.jdc-coupon:hover, .jdc-coupon:focus-visible {
+  border-color: #FFD98A; background: linear-gradient(180deg, rgba(242,159,5,.46) 0%, rgba(242,159,5,.26) 100%);
+}
+.jdc-coupon:active { transform: translateY(1px); }
+.jdc-coupon .jdc-bt { font-weight: 400; }
+.jdc-coupon .jdc-gift { font-size: 13px; line-height: 1; }
+.jdc-coupon .jdc-fin {
+  display: inline-block; font-size: 16px; line-height: 1;
+  animation: jdcNudge 1.6s ease-in-out infinite;
+}
+@keyframes jdcNudge {
+  0%, 14%, 100% { transform: translateX(0); }
+  42%, 58% { transform: translateX(-4px); }
+  76% { transform: translateX(-1px); }
+}
+@keyframes jdcGlow {
+  0%, 100% { box-shadow: 0 0 0 3px rgba(242,159,5,.15), 0 6px 14px -10px rgba(0,0,0,.9); }
+  50% { box-shadow: 0 0 0 6px rgba(242,159,5,.08), 0 6px 16px -9px rgba(0,0,0,.95); }
+}
+@media (max-width: 400px) {
+  .jdc-sub { display: none; }
+  .jdc-tx { font-size: 13px; }
+  .jdc-coupon { font-size: 12px; gap: 5px; padding: 5px 10px 5px 8px; }
+  .jdc-coupon .jdc-fin { font-size: 15px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .jdc-coupon, .jdc-coupon .jdc-fin { animation: none; }
+}
+
+/* 🎁 쿠폰 게임 → 이동한 화면 강조 */
+#thBox, #tamBox { scroll-margin-top: 64px; }
+.jdc-flash { outline: 3px solid var(--gold); outline-offset: 3px; border-radius: var(--r); }
+
 </style>
 </head>
 <body>
@@ -1569,7 +1638,7 @@ html[data-theme="dark"] .jd4-dgrid.jd4-dmenu button { background: #241F14; }
       <div class="brand">
         <h1>제주도착</h1>
         <span class="dot">🍊</span>
-        <span class="ver">4.1</span>
+        <span class="ver">4.2</span>
       </div>
       <div class="mast-tools">
         <button class="tbtn" id="themeBtn" type="button" aria-pressed="false" title="일반/다크 전환">
@@ -1581,6 +1650,23 @@ html[data-theme="dark"] .jd4-dgrid.jd4-dmenu button { background: #241F14; }
       </div>
     </div>
     <p class="tag"><b>9개 권역</b> <b>238곳</b> · 검색 → 지도 동선 · 맛집 사진 · ✈️ 항공권</p>
+
+    <!-- v4c: 첫 화면 동행 랠리 줄 오른쪽 — 🎁 쿠폰 게임 👈 (누르면 보물찾기·쿠폰 게임으로 이동) -->
+    <div class="jdc-row" id="jdCouponRow">
+      <button class="jdc-rally" type="button" id="jdRallyJump" aria-controls="jdRallyFold"
+        title="동행 랠리 2.0 — 1~4명이 코스 3곳을 1분 투표로 정하기">
+        <span class="jdc-ico" aria-hidden="true">🎟️</span>
+        <span class="jdc-tx">동행 랠리<span class="jdc-sub"> — 혼자도 1분</span></span>
+        <span class="jdc-arw" aria-hidden="true">→</span>
+      </button>
+      <button class="jdc-coupon" type="button" id="jdCouponHint" aria-controls="thBox"
+        aria-label="쿠폰 게임 — 제주 보물찾기와 탐나는전 쿠폰 게임 화면으로 바로 이동"
+        title="쿠폰 게임 — 보물찾기 미션·탐나는전 쿠폰으로 바로 이동">
+        <span class="jdc-gift" aria-hidden="true">🎁</span>
+        <b class="jdc-bt">쿠폰 게임</b>
+        <span class="jdc-fin" aria-hidden="true">👈</span>
+      </button>
+    </div>
   </header>
 
   <div class="sbar">
@@ -1846,13 +1932,14 @@ html[data-theme="dark"] .jd4-dgrid.jd4-dmenu button { background: #241F14; }
     <summary>
       <span class="jdf-ic" aria-hidden="true">🆕</span>
       <span class="jdf-tt">업데이트 · 제주 소식</span>
-      <span class="jdf-sum"><b class="jd18-badge">v4b</b> 지도 위 ↻ 새로고침 · 24개 허브 지도 아래</span>
+      <span class="jdf-sum"><b class="jd18-badge">v4c</b> 첫 화면 🎁 쿠폰 게임 👈 · 지도 위 ↻ 새로고침</span>
       <span class="jdf-more"><span class="o">자세히 펼치기</span><span class="c">접기</span> <i aria-hidden="true">▾</i></span>
     </summary>
     <div class="jdf-body">
       <div class="jd18-nh"><h3>🆕 업데이트 · 제주 소식</h3>
-        <span class="jd18-badge">v4b</span><span class="jd18-day">2026.12.18</span></div>
+        <span class="jd18-badge">v4c</span><span class="jd18-day">2026.12.18</span></div>
       <ul class="jd18-nl">
+        <li><span class="jd18-ni" aria-hidden="true">🎁</span><span><b>첫 화면 쿠폰 게임 표시</b> — 동행 랠리 줄 오른쪽에 <b>🎁 쿠폰 게임 👈</b> 배지(포인트 테두리·배경 + 움직이는 손가락). 누르면 <b>보물찾기·탐나는전 쿠폰</b> 화면으로 바로 이동</span></li>
         <li><span class="jd18-ni" aria-hidden="true">↻</span><span><b>지도 위 새로고침</b> — 동선 컨트롤 줄 오른쪽 <b>↻ 새로고침</b> 한 번으로 현재 위치 기준 <b>도착시간·일출일몰·날씨·지도 핀</b>을 즉시 다시 계산</span></li>
         <li><span class="jd18-ni" aria-hidden="true">🔗</span><span><b>내 동선 저장·공유</b> — 경유지 순서가 담긴 <b>공유 링크</b>(?route=), 카톡에 붙여넣을 <b>체크리스트</b>, 1080px <b>동선 이미지 카드</b> 저장</span></li>
         <li><span class="jd18-ni" aria-hidden="true">🗺️</span><span><b>검색 → 지도·동선</b> — 검색창 바로 아래에 9권역 지도를 두고, 동선 그리기 버튼을 강조(꺼져 있을 때 움직이는 👈 손가락 안내)</span></li>
@@ -5683,6 +5770,10 @@ var JD2 = {"org":["제주국제공항",33.5104,126.4914],"rad":14,"cities":[["je
   var LOCKEY = 'jd.loc.v1';
 
   function el(id) { return document.getElementById(id); }
+  function couponFin() {
+    var c = el('jdCouponHint');
+    return c ? c.querySelector('.jdc-fin') : null;
+  }
   function esc(s) {
     return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
       return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
@@ -6338,12 +6429,46 @@ var JD2 = {"org":["제주국제공항",33.5104,126.4914],"rad":14,"cities":[["je
     window.__JD4menu = { open: open, close: close, state: function () { return { open: !dlg.hidden, expanded: btn.getAttribute('aria-expanded') }; } };
   }
 
+  /* ─────────────────── ④ 🎁 쿠폰 게임 👈 힌트 ─────────────────── */
+  function couponBoot() {
+    var row = el('jdCouponRow'), rallyBtn = el('jdRallyJump'), coupon = el('jdCouponHint');
+    if (!row || !coupon) return;
+    var flashT = null;
+    function flash() {
+      var boxes = [el('thBox'), el('tamBox')];
+      boxes.forEach(function (b) { if (b) b.classList.add('jdc-flash'); });
+      clearTimeout(flashT);
+      flashT = setTimeout(function () {
+        boxes.forEach(function (b) { if (b) b.classList.remove('jdc-flash'); });
+      }, 2800);
+    }
+    function scrollTo(id, block) {
+      var n = el(id);
+      if (!n) return;
+      try { n.scrollIntoView({ behavior: 'auto', block: block || 'start' }); } catch (e) {}
+    }
+    if (rallyBtn) {
+      rallyBtn.addEventListener('click', function () {
+        var fold = el('jdRallyFold');
+        if (fold && !fold.open) fold.open = true;
+        scrollTo('play', 'start');
+        setTimeout(function () { scrollTo('jdRallyFold', 'center'); }, 40);
+      });
+    }
+    coupon.addEventListener('click', function () {
+      scrollTo('play', 'start');   /* 섹션 내비(secnav)와 같이 즉시 이동 */
+      flash();
+      toast('🎁 쿠폰 게임 — 제주 보물찾기·탐나는전 쿠폰 화면으로 이동했어요', 3000);
+    });
+  }
+
   function boot() {
     hintBoot();
     paintBasis();
     scrollBoot();
     scrollHintBoot();
     menuBoot();
+    couponBoot();
     document.addEventListener('jd:loc', function () { paintBasis(); setTimeout(paintBasis, 900); });
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
@@ -6387,15 +6512,33 @@ var JD2 = {"org":["제주국제공항",33.5104,126.4914],"rad":14,"cities":[["je
       });
     }
   };
+  /* v4c — 🎁 쿠폰 게임 힌트 상태(검증·디버그용) */
+  window.__JD4c = {
+    state: function () {
+      function box(id) {
+        var e = el(id);
+        if (!e) return null;
+        var r = e.getBoundingClientRect(), s = getComputedStyle(e);
+        return {
+          left: r.left, top: r.top, right: r.right, bottom: r.bottom, w: r.width, h: r.height,
+          hidden: !!(e.hidden || s.display === 'none' || s.visibility === 'hidden'),
+          txt: (e.innerText || '').replace(/\s+/g, ' ').trim(),
+          anim: s.animationName
+        };
+      }
+      var fin = couponFin();
+      return {
+        coupon: box('jdCouponHint'),
+        rally: box('jdRallyJump'),
+        row: box('jdCouponRow'),
+        fingerAnim: fin ? getComputedStyle(fin).animationName : '',
+        flash: ['thBox', 'tamBox'].filter(function (id) { var e = el(id); return !!(e && e.classList.contains('jdc-flash')); }),
+        rallyOpen: !!(el('jdRallyFold') && el('jdRallyFold').open)
+      };
+    }
+  };
 })();
 
-</script>
-<script>
-if ('serviceWorker' in navigator) {
-  window.addEventListener('load', function () {
-    navigator.serviceWorker.register('./sw.js').catch(function () {});
-  });
-}
 </script>
 </body>
 </html>
